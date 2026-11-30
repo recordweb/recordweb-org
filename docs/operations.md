@@ -34,7 +34,8 @@ Always sign before you push. Then the repository never contains an invalid or un
 Work in a clone of the repository, not in `/opt/recordweb-org` (the deployment resets that directory with `git reset --hard`).
 
 ```bash
-git clone [https://github.com/recordweb/recordweb-org.git](https://github.com/recordweb/recordweb-org.git) ~/work/recordweb-org
+rm -rf ~/work/recordweb-org
+git clone https://github.com/recordweb/recordweb-org.git ~/work/recordweb-org
 cd ~/work/recordweb-org
 ```
 
