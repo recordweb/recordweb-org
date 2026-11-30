@@ -14,7 +14,7 @@
           "created": "2026-11-05T00:00:00Z",
           "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
           "proofPurpose": "assertionMethod",
-          "proofValue": "z5rD33b7WzyZohJz1spdmHi7CzovBceuXDsvfKse92GotKYzZS2mJHFdjhQi1Scd8XW3GjraVit3w7zPTzas7GRgK"
+          "proofValue": "zUrYbiYt1oLfMZ4AnrHfdvfXT86KWDfiHT8QpmpPznmAa3FArv8C23UKAbUVmSk7BJjGf5jtXwBwcsL8XNBjuGfL"
         }
       ],
       "representations": [
@@ -46,5 +46,5 @@
     },
     "extensions": []
   },
-  "recordHash": "sha256:55e2a4ce8ea013ad7c2e66f3ff6d96a835423dc9cb90d7f5d53b3182d6e77461"
+  "recordHash": "sha256:2340c8b1f0b507b740094cef4c79e7b69986a43b0aa7695d4beb2edbbec923f8"
 }

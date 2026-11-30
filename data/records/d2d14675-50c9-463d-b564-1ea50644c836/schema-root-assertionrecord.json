@@ -3,7 +3,7 @@
   "metadata": {
     "core": {
       "recordType": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:schema-root-schemarecord",
-      "schemaVersion": "sha256:f6fa964c6b4ad09af2d1e2d3c8c30fbb2d812796eccd7e592f56dbd3b8299cd2",
+      "schemaVersion": "sha256:fae389bc6b5b864e7943cb159b1b10dad174c86d585efd3a86f5838953d9eef7",
       "transit": "internal"
     },
     "governance": {
@@ -26,7 +26,7 @@
           "created": "2026-11-05T00:00:00Z",
           "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
           "proofPurpose": "assertionMethod",
-          "proofValue": "z4dtQsDxWMS5HYwogpftGpFn1PZHPHLqdWHrjScimifrNYGWFZHmGGpR8RD8NvigcfTq9WaY49B7cWToHjp887TNc"
+          "proofValue": "z4GYbZgEq7EJHMpufzBj25gB7kFLKj1crTwcH4emS3KTbWX3VQqMhtsLXPZPAznNzWU1wiWB4iStYuyykf7QqdbD6"
         }
       ],
       "representations": [
@@ -100,5 +100,5 @@
       ]
     }
   ],
-  "recordHash": "sha256:798e0f3792f0b8ba4c211a1d63300f3eb2de4d31dcdf520a21d5397bb2caed5b"
+  "recordHash": "sha256:21f9f7c717990b2e07a628b076ef36a107cbb12ab4bccdb1cfdd03b3bf30e52e"
 }

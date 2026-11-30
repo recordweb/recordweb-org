@@ -11,7 +11,7 @@
   ],
   "created": "2026-11-05T00:00:00Z",
   "updated": "2026-11-05T00:00:00Z",
-  "currentVersionHash": "sha256:<wird von didoc.js gesetzt>",
+  "currentVersionHash": "sha256:c389769378c1622ef1d0d7d25c2dee595400bfef6839b5a0cf03af1ee88a2e45",
   "controller": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
   "verificationMethod": [
     {
@@ -26,5 +26,15 @@
   ],
   "capabilityInvocation": [
     "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1"
+  ],
+  "proof": [
+    {
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "created": "2026-11-05T00:00:00Z",
+      "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
+      "proofPurpose": "capabilityInvocation",
+      "proofValue": "z2UZgd1gh7LHZBx2yLxTDbE3GuwNyv4Yd1qsYSZ5AmoCwzCsvNw5zQj2C7Q5cTrD6sqxPFg88SjpNYrZqPzA3NK6F"
+    }
   ]
 }

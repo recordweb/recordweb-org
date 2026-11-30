@@ -1,7 +1,6 @@
 {
   "@context": [
     "https://www.w3.org/ns/did/v1",
-    "https://w3id.org/security/multikey/v1",
     "https://w3id.org/security/data-integrity/v2",
     "https://w3id.org/recordweb/contexts/v1"
   ],
@@ -13,12 +12,14 @@
   "updated": "2026-11-05T00:00:00Z",
   "currentVersionHash": "sha256:93692f566c244305f2c6ffccf3987a618281ad186247276b2b288c037ede9b2a",
   "controller": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
-  "verificationMethod": [
+  "proof": [
     {
-      "id": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:schema-root-agentrecord#key-1",
-      "type": "Multikey",
-      "controller": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
-      "publicKeyMultibase": "z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP"
+      "type": "DataIntegrityProof",
+      "cryptosuite": "eddsa-jcs-2022",
+      "created": "2026-11-05T00:00:00Z",
+      "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
+      "proofPurpose": "capabilityInvocation",
+      "proofValue": "z4RKm3EcuZWS44yrdxmpZDbxMQrrg5JzoeaJekNRby9bi4VeCSB9iTkFGUdeySSd9LCi14aGfvZn3nYn9U7X1o9ks"
     }
   ]
 }
