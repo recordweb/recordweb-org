@@ -416,6 +416,8 @@
         "created",
         "updated"
       ],
+      "if": { "required": ["currentVersionHash"] },
+      "then": { "required": ["proof"] },
       "additionalProperties": false,
       "properties": {
         "@context": {
@@ -519,6 +521,7 @@
         },
         "proof": {
           "type": "array",
+          "minItems": 1,
           "items": {
             "$ref": "#/$defs/proof",
             "properties": {
