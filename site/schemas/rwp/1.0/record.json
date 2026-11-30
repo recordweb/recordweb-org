@@ -397,21 +397,27 @@
       "additionalProperties": false,
       "properties": {
         "@context": {
-          "anyOf": [
+          "oneOf": [
             {
-              "const": "https://www.w3.org/ns/did/v1"
+              "type": "array",
+              "minItems": 3,
+              "prefixItems": [
+                { "const": "https://www.w3.org/ns/did/v1" },
+                { "const": "https://w3id.org/security/data-integrity/v2" },
+                { "const": "https://w3id.org/recordweb/contexts/v1" }
+              ],
+              "items": { "type": "string" }
             },
             {
               "type": "array",
-              "minItems": 1,
+              "minItems": 4,
               "prefixItems": [
-                {
-                  "const": "https://www.w3.org/ns/did/v1"
-                }
+                { "const": "https://www.w3.org/ns/did/v1" },
+                { "const": "https://w3id.org/security/multikey/v1" },
+                { "const": "https://w3id.org/security/data-integrity/v2" },
+                { "const": "https://w3id.org/recordweb/contexts/v1" }
               ],
-              "items": {
-                "type": "string"
-              }
+              "items": { "type": "string" }
             }
           ]
         },
@@ -435,8 +441,9 @@
           ]
         },
         "recordEndpoint": {
-          "type": "string",
-          "format": "uri"
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "format": "uri" }
         },
         "created": {
           "$ref": "#/$defs/dateTime"

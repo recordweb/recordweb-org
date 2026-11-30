@@ -9,7 +9,7 @@
   ],
   "created": "2026-11-05T00:00:00Z",
   "updated": "2026-11-05T00:00:00Z",
-  "currentVersion": "sha256:cb6e6981125295c64ccc5e6440d4e8e81d9939649e930fb07eaa5ccbb2b30660",
+  "currentVersionHash": "sha256:cb6e6981125295c64ccc5e6440d4e8e81d9939649e930fb07eaa5ccbb2b30660",
   "controller": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
   "verificationMethod": [
     {

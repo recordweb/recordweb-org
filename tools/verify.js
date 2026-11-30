@@ -124,7 +124,7 @@ function checkRecord({ rel, ns, id, rec }) {
   } else if (!ep.includes(expectedEp)) {
     err(dd.rel, `recordEndpoint does not contain ${expectedEp}`);
   }
-  if (doc.currentVersion !== last.versionHash) err(dd.rel, "currentVersion differs from versionHash of the last version");
+  if (doc.currentVersionHash !== last.versionHash) err(dd.rel, "currentVersionHash differs from versionHash of the last version");
   for (const vm of doc.verificationMethod || []) {
     try { keyFromMultibase(vm.publicKeyMultibase); }
     catch (e) { err(dd.rel, `verificationMethod ${vm.id}: ${e.message}`); }

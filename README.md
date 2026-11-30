@@ -58,7 +58,7 @@ A DID has the form `did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>`. T
 
 These conventions apply to every record in this repository.
 
-- Hash values in Record fields carry the prefix `sha256:` (`contentHash`, `versionHash`, `schemaVersion`, `recordHash`, `currentVersion`). Hash segments inside a DID are bare hex without the prefix.
+- Hash values in Record fields carry the prefix `sha256:` (`contentHash`, `versionHash`, `schemaVersion`, `recordHash`, `currentVersionHash`). Hash segments inside a DID are bare hex without the prefix.
 - Canonical JSON is RFC 8785 (JCS). The prefix is part of the hashed data, so all implementations must use the same notation.
 - `contentHash` = SHA-256 of `{format, content, primary, role}`.
 - `versionHash` = SHA-256 of `{state, parents, createdAt, modifiedAt, representations[, issuance]}` (no `versionHash`, no `proof`).
@@ -81,7 +81,7 @@ Traffic path: Cloudflare (TLS) -> Cloudflare Tunnel `poc-vps` -> `http://localho
 
 ## What the verification checks
 
-File names and locations, valid JSON, all hashes, all signatures against the public key in the DID document, `recordEndpoint` and `currentVersion` of each DID document, and that `schemaVersion` matches the SchemaRecord. It warns about finalized versions without proof and about references to records outside this repository.
+File names and locations, valid JSON, all hashes, all signatures against the public key in the DID document, `recordEndpoint` and `currentVersionHash` of each DID document, and that `schemaVersion` matches the SchemaRecord. It warns about finalized versions without proof and about references to records outside this repository.
 
 It does **not** yet validate the payload content against the `jsonSchema` of the SchemaRecord.
 

@@ -162,7 +162,7 @@ rwnode tools/hash.js data/records/d2d14675-50c9-463d-b564-1ea50644c836/<record-i
 
 Note the printed `versionHash`. You need it in the next step. If a line says `WARNING: SchemaRecord of recordType not found`, the SchemaRecord file is not in the same folder.
 
-4. **Create the DID document** `data/did/<record-id>.json`. `currentVersion` is the `versionHash` printed in step 3, `created` and `updated` are the `createdAt` of the Version:
+4. **Create the DID document** `data/did/<record-id>.json`. `currentVersionHash` is the `versionHash` printed in step 3, `created` and `updated` are the `createdAt` of the Version:
 
 ```json
 {
@@ -176,7 +176,7 @@ Note the printed `versionHash`. You need it in the next step. If a line says `WA
   ],
   "created": "<createdAt>",
   "updated": "<createdAt>",
-  "currentVersion": "sha256:<versionHash>",
+  "currentVersionHash": "sha256:<versionHash>",
   "controller": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
   "verificationMethod": [
     {
@@ -189,7 +189,7 @@ Note the printed `versionHash`. You need it in the next step. If a line says `WA
 }
 ```
 
-Per the current RWP draft, only `recordEndpoint`, `updated` and `currentVersion` of a DID document may change later. `controller` and the key are permanent.
+Per the current RWP draft, only `recordEndpoint`, `updated` and `currentVersionHash` of a DID document may change later. `controller` and the key are permanent.
 
 5. **Check without signature (optional).**
 
@@ -197,7 +197,7 @@ Per the current RWP draft, only `recordEndpoint`, `updated` and `currentVersion`
 rwnode tools/verify.js data
 ```
 
-A missing proof is only a warning (`finalized without proof`). Errors at this point mean wrong or empty hashes, a wrong `currentVersion` or a wrong file name (see section 6).
+A missing proof is only a warning (`finalized without proof`). Errors at this point mean wrong or empty hashes, a wrong `currentVersionHash` or a wrong file name (see section 6).
 
 6. **Sign.** Needs the private key in `~/rwta-keys`. The last argument is the key in the DID document of the AgentRecord:
 
@@ -256,7 +256,7 @@ This has not yet been exercised in this repository. The procedure follows the RW
 
 1. Add a new object to the `payload` array of the record. `parents` contains the `versionHash` of the superseded Version. `createdAt` and `modifiedAt` are new.
 2. Run `hash.js` and `sign.js` on the file. Both work on the last Version in `payload`.
-3. In the DID document change only `currentVersion` (the new `versionHash`) and `updated`.
+3. In the DID document change only `currentVersionHash` (the new `versionHash`) and `updated`.
 4. Run `verify.js`, push, check the live result.
 
 If the record is a SchemaRecord, the new Version must contain `previousSchemaVersion`. Records of the type have to refer to the new schema version in their own `schemaVersion` when they are updated.
@@ -300,7 +300,7 @@ After a change: `docker exec poc-nginx nginx -t` and `docker exec poc-nginx ngin
 | `rwnode: command not found` | The function is not defined in this session. Add it to `~/.bashrc` (section 1) and run `source ~/.bashrc` |
 | `verify.js`: `contentHash missing or without sha256: prefix` | Hash fields are still empty. Run `hash.js` |
 | `verify.js`: `recordHash is ..., calculated ...` | The file changed after the last `hash.js` or `sign.js`. Run both again |
-| `verify.js`: `currentVersion differs from versionHash ...` | The DID document does not carry the current `versionHash`. Update `currentVersion` |
+| `verify.js`: `currentVersionHash differs from versionHash ...` | The DID document does not carry the current `versionHash`. Update `currentVersionHash` |
 | `verify.js`: `finalized without proof` | Only a warning. The record is not signed yet |
 | Record returns `404`, DID document works | File is not at `data/records/<namespace>/<record-id>.json`, or the name has a double `.json`. Run `find data -type f` in `/opt/recordweb-org` and `docker compose exec -T recordweb-org ls -R /app/data` |
 | `curl` to `127.0.0.1:80` returns `Empty reply from server` | Port 80 belongs to `tws-nginx`. Use `127.0.0.1:8081` with `-H "Host: recordweb.org"` |
