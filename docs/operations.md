@@ -2,6 +2,8 @@
 
 All commands run with Docker only. Node.js does not have to be installed on the VPS or on your computer.
 
+
+
 ## 0. Overview
 
 Signing needs the private key, and the key lives only on the VPS. Git runs on your own computer. A new record therefore takes two places:
@@ -17,11 +19,13 @@ Quick path for a new record:
 
 1. Create the IDs and the timestamp (section 1).
 2. Write the record file and the DID document on the VPS (section 3, steps 2 and 4).
-3. `hash.js`, then `sign.js`, then `verify.js` (steps 3, 6, 7).
-4. Copy both files into the local repository, commit, push (step 8).
-5. Check the live result (step 9).
+3. `hash.js`, then `sign.js`, then `didoc.js`, then `verify.js` (steps 3, 6, 7, 8).
+4. Copy both files into the local repository, commit, push (step 9).
+5. Check the live result (step 10).
 
 Always sign before you push. Then the repository never contains an invalid or unsigned record, and the deployment on `main` never publishes one.
+
+
 
 ## 1. Preparation (once per machine)
 
@@ -80,6 +84,8 @@ date -u +%Y-%m-%dT%H:%M:%SZ
 
 The timestamp is used for `createdAt`, `modifiedAt` and in the DID document. Once the hashes are calculated, do not change it. Any change alters all hashes and the signature.
 
+
+
 ## 2. The private key
 
 The RWTA signs every record with one Ed25519 key pair.
@@ -105,6 +111,9 @@ z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP
 ```
 
 It is entered as `publicKeyMultibase` in every DID document in `data/did/`. After signing, the output of `sign.js` shows the same value. If it differs, you used the wrong key. Stop and do not push.
+It is entered as `publicKeyMultibase` in the DID document of the AgentRecord of the RWTA (`data/did/agent-recordweb-trust-association.json`). DID documents of other Records do not contain a verification method. After signing, the output of `sign.js` and `didoc.js` shows the same value. If it differs, you used the wrong key. Stop and do not push.
+
+
 
 ## 3. Add a new record
 
@@ -116,15 +125,15 @@ Example: a new Record of an existing Record type. Replace the placeholders in an
 
 ```json
 {
-  "did": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>",
+  "did": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>",
   "metadata": {
     "core": {
-      "recordType": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:<schema-record-id>",
+      "recordType": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:<schema-record-id>",
       "schemaVersion": "",
       "transit": "internal"
     },
     "governance": {
-      "owner": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
+      "owner": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
       "classification": "public"
     },
     "extensions": []
@@ -162,34 +171,29 @@ rwnode tools/hash.js data/records/d2d14675-50c9-463d-b564-1ea50644c836/<record-i
 
 Note the printed `versionHash`. You need it in the next step. If a line says `WARNING: SchemaRecord of recordType not found`, the SchemaRecord file is not in the same folder.
 
-4. **Create the DID document** `data/did/<record-id>.json`. `currentVersionHash` is the `versionHash` printed in step 3, `created` and `updated` are the `createdAt` of the Version:
+4. **Create the DID document** `data/did/<record-id>.json`. `currentVersionHash` is the `versionHash` printed in step 3, `created` and `updated` are the `createdAt` of the Version. The `proof` is added in step 6a:
 
 ```json
 {
   "@context": [
-    "[https://www.w3.org/ns/did/v1](https://www.w3.org/ns/did/v1)",
-    "[https://w3id.org/security/suites/ed25519-2020/v1](https://w3id.org/security/suites/ed25519-2020/v1)"
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/data-integrity/v2",
+    "https://w3id.org/recordweb/contexts/v1"
   ],
-  "id": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>",
+  "id": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>",
   "recordEndpoint": [
-    "[https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/](https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/)<record-id>"
+    "https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/<record-id>"
   ],
   "created": "<createdAt>",
   "updated": "<createdAt>",
   "currentVersionHash": "sha256:<versionHash>",
-  "controller": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
-  "verificationMethod": [
-    {
-      "id": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>#key-1",
-      "type": "Ed25519VerificationKey2020",
-      "controller": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:efd09e7b-5f65-4637-b06c-404a9da97f0b",
-      "publicKeyMultibase": "z6MkpgYzzH9AJJTnsYYMEaaVPZN2t2iCsz76ShftvkBt5jpP"
-    }
-  ]
+  "controller": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association"
 }
 ```
 
-Per the current RWP draft, only `recordEndpoint`, `updated` and `currentVersionHash` of a DID document may change later. `controller` and the key are permanent.
+The `@context` array is fixed: DID v1, Data Integrity, RWP context, in this order. A DID document that contains a Multikey (only the DID document of an AgentRecord) additionally carries `https://w3id.org/security/multikey/v1` as second entry. The DID document of a Record that is not an AgentRecord contains no `verificationMethod`. Keys are published in the DID document of the AgentRecord only.
+
+Only `id` and `created` must never change. `controller` is the AgentRecord that signs the DID document.
 
 5. **Check without signature (optional).**
 
@@ -204,22 +208,37 @@ A missing proof is only a warning (`finalized without proof`). Errors at this po
 ```bash
 rwnode tools/sign.js data/records/d2d14675-50c9-463d-b564-1ea50644c836/<record-id>.json \
   /keys/rwta-ed25519-private.pem \
-  "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1"
+  "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1"
 ```
 
 Copy the command as it is, with the line breaks (`\`) at the end of the first two lines and a space before them. The output shows three lines: `publicKeyMultibase`, `proofValue` and `recordHash`. The `publicKeyMultibase` must be the RWTA key from section 2.
 
 `sign.js` stops if `contentHash` or `versionHash` does not match the content. It writes the `proof` into the file and recalculates `recordHash`. The signature is deterministic: running it again gives the same result.
 
-7. **Verify everything:**
+
+7. **Sign the DID document.** Same key as in step 6. The last argument is the Record file. `didoc.js` takes `currentVersionHash` from its last Version, so you do not have to enter it by hand. The proof has the purpose `capabilityInvocation`:
+
+```bash
+rwnode tools/didoc.js data/did/<record-id>.json \
+  /keys/rwta-ed25519-private.pem \
+  "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1" \
+  data/records/d2d14675-50c9-463d-b564-1ea50644c836/<record-id>.json
+```
+
+The output shows `publicKeyMultibase`, `proofValue`, `currentVersionHash` and `versionHash (DID doc)`. The `publicKeyMultibase` must be the RWTA key from section 2. The `versionHash (DID doc)` includes the proof. Note it: the next version of this DID document refers to it as `previousVersionHash`.
+
+`didoc.js` stops if the key does not match the verification method. Run it again after every change of the DID document. The signature is deterministic.
+
+8. **Verify everything:**
 
 ```bash
 rwnode tools/verify.js data
+for f in data/did/*.json; do echo "$f"; rwnode tools/didoc.js --verify "$f" || break; done
 ```
 
-Expect `0 errors, 0 warnings` for the new record. Other warnings are explained in the README.
+Expect `proof valid` for every DID document.
 
-8. **Publish.**
+9. **Publish.**
 
 If you can use Git on the VPS:
 
@@ -233,10 +252,10 @@ If not, copy the two files to your local clone of the repository: show each file
 
 The workflow verifies the repository before it deploys. The result must also be `0 errors`.
 
-9. **Check the live result:**
+10. **Check the live result:**
 
 ```bash
-curl -s [https://recordweb.org/resolver/did/did:rwp:d2d14675-50c9-463d-b564-1ea50644c836](https://recordweb.org/resolver/did/did:rwp:d2d14675-50c9-463d-b564-1ea50644c836):<record-id>
+curl -s [https://recordweb.org/resolver/did/did:rec:d2d14675-50c9-463d-b564-1ea50644c836](https://recordweb.org/resolver/did/did:rec:d2d14675-50c9-463d-b564-1ea50644c836):<record-id>
 curl -s [https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/](https://recordweb.org/resolver/records/d2d14675-50c9-463d-b564-1ea50644c836/)<record-id> | grep -E '"recordHash"|"proofValue"'
 ```
 
@@ -244,11 +263,14 @@ The `recordHash` must equal the value printed in step 6. Wait until the workflow
 
 **Rules**
 
-- Always in this order: write the file, `hash.js`, `sign.js`, `verify.js`, then push.
+- Always in this order: write the file, `hash.js`, `sign.js`, `didoc.js`, `verify.js`, then push.
 - Never edit a record after signing. After any change, run `hash.js` and `sign.js` again (in this order).
+- Never edit a DID document after signing. After any change, run `didoc.js` again.
 - Never edit a finalized Version. A correction is a new Version of the same record (see section 4).
 - File names are `<uuid>.json` in lower case. A double extension `.json.json` does not resolve.
 - Never copy the private key off the VPS.
+
+
 
 ## 4. New version of an existing record
 
@@ -256,10 +278,12 @@ This has not yet been exercised in this repository. The procedure follows the RW
 
 1. Add a new object to the `payload` array of the record. `parents` contains the `versionHash` of the superseded Version. `createdAt` and `modifiedAt` are new.
 2. Run `hash.js` and `sign.js` on the file. Both work on the last Version in `payload`.
-3. In the DID document change only `currentVersionHash` (the new `versionHash`) and `updated`.
+3. In the DID document set a new `updated` and `previousVersionHash` (the `versionHash (DID doc)` printed by `didoc.js` for the previous DID document version). Then run `didoc.js` again; it takes `currentVersionHash` from the record. The resolver serves only the latest DID document. The history of the DID document is kept in Git until the resolver stores it.
 4. Run `verify.js`, push, check the live result.
 
 If the record is a SchemaRecord, the new Version must contain `previousSchemaVersion`. Records of the type have to refer to the new schema version in their own `schemaVersion` when they are updated.
+
+
 
 ## 5. Infrastructure reference
 
@@ -293,6 +317,8 @@ After a change: `docker exec poc-nginx nginx -t` and `docker exec poc-nginx ngin
 
 **GitHub Actions.** Secrets `VPS_HOST`, `VPS_USER` and `VPS_SSH_KEY` are set in the repository. The repository has to be public, because the VPS clones it over HTTPS.
 
+
+
 ## 6. Troubleshooting
 
 | Symptom | Likely cause and check |
@@ -311,3 +337,5 @@ After a change: `docker exec poc-nginx nginx -t` and `docker exec poc-nginx ngin
 | `sign.js`: `versionHash does not match` / `contentHash does not match` | Run `hash.js` first |
 | `Permission denied` in a tool run | Missing `--user "$(id -u):$(id -g)"`, or the key directory was created by Docker as root. Remove it and create it with `mkdir` first |
 | Workflow warning about Node 20 | Use `actions/checkout@v7`, `actions/setup-node@v7` and `node-version: 24` |
+| `didoc.js`: `the private key does not match publicKeyMultibase` | Wrong key in `~/rwta-keys`, or the DID document of the AgentRecord holds a different key. Do not push |
+| `didoc.js --verify`: `signature is invalid` | The DID document changed after signing, or `@context` differs. Run `didoc.js` again |

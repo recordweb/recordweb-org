@@ -24,8 +24,8 @@ function sendJson(res, file, type) {
 
 app.get("/resolver/did/:did", (req, res) => {
   const parts = req.params.did.split(":");
-  if (parts.length < 4 || parts[0] !== "did" || parts[1] !== "rwp") {
-    return res.status(400).json({ error: "invalid did:rwp" });
+  if (parts.length < 4 || parts[0] !== "did" || parts[1] !== "rec") {
+    return res.status(400).json({ error: "invalid did:rec" });
   }
   const [ns, id] = [parts[2], parts[3]];
   if (!UUID.test(ns) || !RECORD_ID.test(id)) {

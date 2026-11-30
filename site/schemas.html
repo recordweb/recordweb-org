@@ -73,7 +73,7 @@ function section(title, text) {
 }
 
 function buildItem(item) {
-  const did = `did:rwp:${NS}:${item.id}`;
+  const did = `did:rec:${NS}:${item.id}`;
   const d = el("details", "rec");
   const sum = el("summary");
   const state = el("span", "state", "not loaded");

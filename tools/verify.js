@@ -79,7 +79,7 @@ for (const file of listJson(path.join(ROOT, "did"))) {
 }
 
 function checkRecord({ rel, ns, id, rec }) {
-  const did = `did:rwp:${ns}:${id}`;
+  const did = `did:rec:${ns}:${id}`;
   if (rec.did !== did) err(rel, `did is ${rec.did}, expected ${did}`);
   if (!Array.isArray(rec.payload) || rec.payload.length === 0) { err(rel, "payload must contain at least one version"); return; }
 
@@ -124,12 +124,30 @@ function checkRecord({ rel, ns, id, rec }) {
   } else if (!ep.includes(expectedEp)) {
     err(dd.rel, `recordEndpoint does not contain ${expectedEp}`);
   }
+  const CTX = [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/multikey/v1",
+    "https://w3id.org/security/data-integrity/v2",
+    "https://w3id.org/recordweb/contexts/v1",
+  ];
+  const usesMultikey = (doc.verificationMethod || []).some((v) => v.type === "Multikey");
+  const expectedCtx = CTX.filter((c) => usesMultikey || !c.includes("multikey"));
+  if (!Array.isArray(doc["@context"]) || expectedCtx.some((c, i) => doc["@context"][i] !== c)) {
+    err(dd.rel, `@context must start with ${expectedCtx.join(", ")}`);
+  }
+  if ("currentVersion" in doc) err(dd.rel, "currentVersion is not defined, use currentVersionHash");
   if (doc.currentVersionHash !== last.versionHash) err(dd.rel, "currentVersionHash differs from versionHash of the last version");
   for (const vm of doc.verificationMethod || []) {
+    if (vm.type !== "Multikey") err(dd.rel, `verificationMethod ${vm.id}: type must be Multikey`);
+  }
+  const isAgent = (core.recordType || "").endsWith(":schema-root-agentrecord");
+  const vms = doc.verificationMethod || [];
+  if (isAgent && !vms.length) err(dd.rel, "AgentRecord without verificationMethod");
+  if (!isAgent && vms.length) err(dd.rel, "verificationMethod is only allowed in the DID document of an AgentRecord");
+  for (const vm of vms) {
     try { keyFromMultibase(vm.publicKeyMultibase); }
     catch (e) { err(dd.rel, `verificationMethod ${vm.id}: ${e.message}`); }
   }
-  if (!(doc.verificationMethod || []).length) err(dd.rel, "no verificationMethod");
 }
 
 function checkProof(at, ver, proof) {
@@ -141,7 +159,7 @@ function checkProof(at, ver, proof) {
   const [vmDid] = proof.verificationMethod.split("#");
   const p = vmDid.split(":");
   const holder = didDocs.get(p[3]);
-  if (!holder || p[0] !== "did" || p[1] !== "rwp") { warn(at, `verification method ${proof.verificationMethod} not in this repository, signature not checked`); return; }
+  if (!holder || p[0] !== "did" || p[1] !== "rec") { warn(at, `verification method ${proof.verificationMethod} not in this repository, signature not checked`); return; }
   const vm = (holder.doc.verificationMethod || []).find((v) => v.id === proof.verificationMethod);
   if (!vm) { err(at, `verification method ${proof.verificationMethod} not found in ${holder.rel}`); return; }
   try {

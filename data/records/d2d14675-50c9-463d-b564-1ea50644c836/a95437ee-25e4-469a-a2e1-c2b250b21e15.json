@@ -1,13 +1,13 @@
 {
-  "did": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15",
+  "did": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:a95437ee-25e4-469a-a2e1-c2b250b21e15",
   "metadata": {
     "core": {
-      "recordType": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:bf9087ea-10c4-4ea3-94b7-1828f37007f8",
+      "recordType": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:bf9087ea-10c4-4ea3-94b7-1828f37007f8",
       "schemaVersion": "sha256:cb6e6981125295c64ccc5e6440d4e8e81d9939649e930fb07eaa5ccbb2b30660",
       "transit": "internal"
     },
     "governance": {
-      "owner": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
+      "owner": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association",
       "classification": "public"
     },
     "extensions": []
@@ -24,7 +24,7 @@
           "type": "DataIntegrityProof",
           "cryptosuite": "eddsa-jcs-2022",
           "created": "2026-11-05T00:00:00Z",
-          "verificationMethod": "did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
+          "verificationMethod": "did:rec:d2d14675-50c9-463d-b564-1ea50644c836:agent-recordweb-trust-association#key-1",
           "proofPurpose": "assertionMethod",
           "proofValue": "z4vK19WkjJfrsfEaup7W9UC3Yt5s9ZzwUapgcmVEEeGfP9SmUDEQWcA9jbRCmRq3ebRuiTEhdrGJGz9mbttHawouA"
         }

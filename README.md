@@ -52,7 +52,7 @@ The resolver is read-only, needs no database and sends `Access-Control-Allow-Ori
 | Agent SchemaRecord | `c25a00eb-552e-4696-bed7-69a0839ad460` | Root SchemaRecord |
 | RWTA AgentRecord | `efd09e7b-5f65-4637-b06c-404a9da97f0b` | Agent SchemaRecord |
 
-A DID has the form `did:rwp:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>`. The RWTA AgentRecord is its own `owner` and `controller`, because it is the first organisation in the namespace. All three records are signed with the same RWTA key.
+A DID has the form `did:rec:d2d14675-50c9-463d-b564-1ea50644c836:<record-id>`. The RWTA AgentRecord is its own `owner` and `controller`, because it is the first organisation in the namespace. All three records are signed with the same RWTA key.
 
 ## Conventions
 
@@ -65,7 +65,7 @@ These conventions apply to every record in this repository.
 - `recordHash` = SHA-256 of `{did, payload, metadata}` (includes the proofs). It is therefore calculated last.
 - The proof is a Data Integrity proof (`eddsa-jcs-2022`) over the Version including `versionHash`, excluding `proof`. `created` equals `modifiedAt` of the Version.
 - A Version has no `@context`, so the proof configuration has none either.
-- The `verificationMethod` of every proof is the RWTA key in the DID document of the AgentRecord: `did:rwp:<namespace>:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1`.
+- The `verificationMethod` of every proof is the RWTA key in the DID document of the AgentRecord: `did:rec:<namespace>:efd09e7b-5f65-4637-b06c-404a9da97f0b#key-1`.
 - The `recordType` of a Record is the DID of its SchemaRecord, `schemaVersion` is the `versionHash` of that SchemaRecord. The root SchemaRecord refers to itself.
 - `agentType` of AgentRecords uses the PROV-O names: `organization`, `person`, `softwareAgent`.
 
