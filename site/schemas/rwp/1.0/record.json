@@ -282,6 +282,28 @@
             },
             "provenanceRef": {
               "$ref": "#/$defs/provenanceRef"
+            },
+            "context": { "type": "string" },
+            "abstract": { "type": "string" },
+            "referrers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["uri", "addedAt"],
+                "additionalProperties": false,
+                "properties": {
+                  "uri": {
+                    "type": "string",
+                    "pattern": "^did:rec:[^:]+:[^:]+(:[0-9a-f]{64}){0,2}$"
+                  },
+                  "addedAt": {
+                    "$ref": "#/$defs/dateTime"
+                  },
+                  "addedBy": {
+                    "$ref": "#/$defs/didRwp"
+                  }
+                }
+              }
             }
           },
           "if": {
