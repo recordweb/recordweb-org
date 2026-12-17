@@ -14,7 +14,7 @@
   "properties": {
     "did": {
       "type": "string",
-      "pattern": "^did:rec:[^:]+:[^:]+$"
+      "pattern": "^did:rec:[^:#]+:[^:#]+$"
     },
     "payload": {
       "type": "array",
@@ -294,7 +294,7 @@
                 "properties": {
                   "uri": {
                     "type": "string",
-                    "pattern": "^did:rec:[^:]+:[^:]+(:[0-9a-f]{64}){0,2}$"
+                    "pattern": "^did:rec:[^:#]+:[^:#]+(:[0-9a-f]{64}){0,2}$"
                   },
                   "addedAt": {
                     "$ref": "#/$defs/dateTime"
@@ -447,7 +447,7 @@
         },
         "id": {
           "type": "string",
-          "pattern": "^did:rec:[^:]+:[^:]+$"
+          "pattern": "^did:rec:[^:#]+:[^:#]+$"
         },
         "controller": {
           "anyOf": [
